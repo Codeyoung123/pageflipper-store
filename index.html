@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PageFlipper™ ฅᨐฅ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(270deg,#d6ccff,#cce0ff,#ffd6ec);
+  background-size: 600% 600%;
+  animation: bg 12s infinite;
+}
+
+@keyframes bg {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.container {max-width:900px;margin:auto;padding:20px;}
+
+.screen {display:none;}
+.active {display:block;}
+
+.card {
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.header {
+  font-size:26px;
+  font-weight:bold;
+}
+
+.small {font-size:0.85rem;opacity:0.7;}
+
+.preview {
+  width:260px;
+  height:180px;
+  margin:auto;
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.device,.stand,.remote{
+  background:rgba(255,255,255,0.25);
+}
+
+.device{width:120px;height:70px;border-radius:10px;}
+.stand{width:90px;height:12px;border-radius:6px;margin-top:5px;}
+.remote{width:18px;height:40px;border-radius:6px;}
+
+select,input,button{
+  padding:10px;
+  margin:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#6c7cff;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+button:hover{background:#4f5fff;}
+
+.sidebar {
+  position:fixed;
+  right:0;
+  top:0;
+  width:240px;
+  height:100%;
+  background:white;
+  box-shadow:-5px 0 20px rgba(0,0,0,0.1);
+  padding:15px;
+}
+
+.item {
+  background:#eee;
+  padding:8px;
+  margin:5px;
+  border-radius:10px;
+}
+
+.badge {
+  display:inline-block;
+  padding:5px 10px;
+  background:#eee;
+  border-radius:10px;
+  margin:4px;
+}
+
+.hidden {display:none;}
+
+.warning {
+  color:#b00020;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PRODUCT -->
+<div id="product" class="screen active card">
+
+<div class="header">ฅᨐฅ PageFlipper™</div>
+<p class="small">UI prototype — no real transactions occur</p>
+
+<select id="color" onchange="updateColor()">
+<option value="#6c7cff" data-name="Blue">Blue</option>
+<option value="#ff9ecf" data-name="Pink">Pink</option>
+<option value="#8affc1" data-name="Mint">Mint</option>
+<option value="#ffd27f" data-name="Gold">Gold</option>
+<option value="#333333" data-name="Black">Black</option>
+<option value="#b388ff" data-name="Purple">Purple</option>
+<option value="#ff6b6b" data-name="Red">Red</option>
+<option value="#4dd0e1" data-name="Cyan">Cyan</option>
+<option value="#a1887f" data-name="Brown">Brown</option>
+<option value="#f06292" data-name="Rose">Rose</option>
+<option value="#aed581" data-name="Green">Green</option>
+<option value="#fff176" data-name="Yellow">Yellow</option>
+<option value="#90caf9" data-name="Sky Blue">Sky Blue</option>
+<option value="#ce93d8" data-name="Lavender">Lavender</option>
+<option value="#ffcc80" data-name="Peach">Peach</option>
+<option value="#b0bec5" data-name="Gray">Gray</option>
+<option value="#ff8a80" data-name="Coral">Coral</option>
+<option value="#80deea" data-name="Aqua">Aqua</option>
+<option value="#c5e1a5" data-name="Lime">Lime</option>
+<option value="#d7ccc8" data-name="Sand">Sand</option>
+</select>
+
+<br>
+
+<input id="coupon" placeholder="Coupon code (5% off)">
+
+<br>
+
+<button onclick="add()">Add to Cart</button>
+<button onclick="goCart()">Go to Cart</button>
+
+<div class="preview" id="preview">
+PageFlipper™ ฅᨐฅ
+<div id="colorName">Blue</div>
+<div class="device"></div>
+<div class="stand"></div>
+<div class="remote"></div>
+</div>
+
+</div>
+
+<!-- CART -->
+<div id="cart" class="screen card">
+
+<h2>Cart</h2>
+
+<div id="cartItems"></div>
+
+<hr>
+
+<p id="subtotal">Subtotal: $0.00</p>
+<p id="discount">Discount: -$0.00</p>
+<p><strong id="total">Total: $0.00</strong></p>
+
+<p id="couponStatus" class="small"></p>
+
+<button onclick="goBack()">Back</button>
+<button onclick="goCheckout()">BUY NOW</button>
+
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="screen card">
+
+<h2>Checkout</h2>
+
+<p class="warning">⚠ Prototype only — no real purchase</p>
+
+<p id="summary"></p>
+
+<input placeholder="Name">
+<input placeholder="Email">
+<input placeholder="Address">
+
+<br><br>
+
+<button onclick="fakePay()">Place Order</button>
+
+<div id="loading" class="hidden">Processing...</div>
+
+</div>
+
+<!-- DONE -->
+<div id="done" class="screen card">
+
+<h2>PURCHASE COMPLETE</h2>
+
+<p>This is a simulated checkout for a UI project.</p>
+
+<p id="final"></p>
+
+<button onclick="reset()">Back to Store</button>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h3>Live Cart</h3>
+<div id="side"></div>
+</div>
+
+<script>
+
+const PRICE = 98.99;
+const DISCOUNT = 0.05;
+
+const validCodes = ["FLOOFY","ICEBLUE","SOKEEFE","CHIPPY"];
+
+let cart = [];
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function goBack(){
+  if(cart.length === 0){
+    show("product");
+  } else {
+    show("cart");
+  }
+}
+
+function updateColor(){
+  let sel=document.getElementById("color");
+  document.getElementById("preview").style.background = sel.value;
+  document.getElementById("colorName").innerText =
+    sel.options[sel.selectedIndex].dataset.name;
+}
+
+function add(){
+  let sel=document.getElementById("color");
+  cart.push(sel.options[sel.selectedIndex].dataset.name);
+  render();
+}
+
+function render(){
+
+  let c=document.getElementById("cartItems");
+  let s=document.getElementById("side");
+
+  c.innerHTML="";
+  s.innerHTML="";
+
+  cart.forEach(i=>{
+    c.innerHTML += `<div class="item">PageFlipper™: ${i} — $${PRICE.toFixed(2)}</div>`;
+    s.innerHTML += `<div class="badge">${i}</div>`;
+  });
+
+  let subtotal = cart.length * PRICE;
+
+  let code = document.getElementById("coupon").value.trim().toUpperCase();
+  let valid = validCodes.includes(code);
+
+  let discount = valid ? subtotal * DISCOUNT : 0;
+  let total = subtotal - discount;
+
+  document.getElementById("subtotal").innerText =
+    "Subtotal: $" + subtotal.toFixed(2);
+
+  document.getElementById("discount").innerText =
+    "Discount (5%): -$" + discount.toFixed(2);
+
+  document.getElementById("total").innerText =
+    "Total: $" + total.toFixed(2);
+
+  let status = document.getElementById("couponStatus");
+
+  if(code === "") status.innerText = "";
+  else if(valid){
+    status.innerText = "Coupon applied ✔ 5% discount active";
+    status.style.color = "green";
+  } else {
+    status.innerText = "Invalid coupon ❌";
+    status.style.color = "crimson";
+  }
+}
+
+function goCart(){show("cart");render();}
+
+function goCheckout(){
+  show("checkout");
+
+  let subtotal = cart.length * PRICE;
+  let code = document.getElementById("coupon").value.trim().toUpperCase();
+  let valid = validCodes.includes(code);
+
+  let total = subtotal - (valid ? subtotal * DISCOUNT : 0);
+
+  document.getElementById("summary").innerText =
+    "Items: " + cart.length + " | Total: $" + total.toFixed(2);
+}
+
+function fakePay(){
+  document.getElementById("loading").classList.remove("hidden");
+
+  setTimeout(()=>{
+    document.getElementById("loading").classList.add("hidden");
+    show("done");
+
+    let subtotal = cart.length * PRICE;
+    let code = document.getElementById("coupon").value.trim().toUpperCase();
+    let valid = validCodes.includes(code);
+
+    let total = subtotal - (valid ? subtotal * DISCOUNT : 0);
+
+    document.getElementById("final").innerText =
+      "Items: " + cart.length + " | Final Total: $" + total.toFixed(2);
+
+    cart=[];
+    render();
+
+  },1200);
+}
+
+function reset(){
+  cart=[];
+  document.getElementById("coupon").value="";
+  render();
+  show("product");
+  updateColor();
+}
+
+updateColor();
+
+</script>
+
+</body>
+</html>
